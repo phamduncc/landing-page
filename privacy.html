@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chính Sách Quyền Riêng Tư - Bốc Lì Xì & Tử Vi AI</title>
+    <meta name="description" content="Chính sách quyền riêng tư của ứng dụng Bốc Lì Xì & Tử Vi AI. Cam kết bảo vệ dữ liệu cá nhân, minh bạch về thanh toán In-App Purchase và quảng cáo.">
+    <meta name="keywords" content="chính sách quyền riêng tư, privacy policy, bốc lì xì, tử vi ai, in-app purchase, google play, app store">
+    <meta name="author" content="Phamdudev · Van Du Pham">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --red: #D32F2F;
+            --dark-red: #8B0000;
+            --deeper-red: #5c0000;
+            --gold: #FFD700;
+            --gold-light: #FFE082;
+            --gold-dim: rgba(255, 215, 0, 0.15);
+            --ivory: #FFF8E7;
+            --bg: #0d0000;
+            --card-bg: rgba(26, 5, 5, 0.75);
+            --border-gold: rgba(255, 215, 0, 0.2);
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Noto Sans', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--ivory);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Background */
+        .bg-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background:
+                radial-gradient(ellipse 80% 60% at 20% 10%, rgba(211, 47, 47, 0.2), transparent),
+                radial-gradient(ellipse 70% 50% at 80% 90%, rgba(139, 0, 0, 0.25), transparent),
+                radial-gradient(circle at 50% 50%, #1a0000, var(--bg));
+        }
+
+        /* Navigation Bar */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            background: rgba(13, 0, 0, 0.85);
+            border-bottom: 1px solid var(--border-gold);
+            padding: 16px 24px;
+        }
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--gold);
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+        .brand span.logo-icon { font-size: 1.6rem; }
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .nav-links a {
+            color: var(--ivory);
+            opacity: 0.8;
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--gold);
+            opacity: 1;
+        }
+
+        /* Container & Layout */
+        .page-wrapper {
+            max-width: 960px;
+            margin: 40px auto 80px;
+            padding: 0 24px;
+        }
+
+        /* Page Hero / Header */
+        .doc-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid var(--border-gold);
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: rgba(255, 215, 0, 0.12);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            color: var(--gold);
+            margin-bottom: 16px;
+        }
+        h1 {
+            font-size: clamp(2rem, 5vw, 2.7rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold) 0%, #fff8dc 40%, var(--gold) 80%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+        }
+        .meta-info {
+            color: rgba(255, 248, 231, 0.65);
+            font-size: 0.92rem;
+        }
+
+        /* Content Card */
+        .content-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-gold);
+            border-radius: 20px;
+            padding: clamp(24px, 4vw, 44px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(12px);
+        }
+
+        /* Typography inside Policy */
+        h2 {
+            color: var(--gold);
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-top: 36px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.15);
+        }
+        h2:first-of-type { margin-top: 0; }
+        h3 {
+            color: var(--gold-light);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+        p {
+            color: rgba(255, 248, 231, 0.88);
+            margin-bottom: 14px;
+            font-size: 0.98rem;
+        }
+        ul, ol {
+            margin-left: 24px;
+            margin-bottom: 16px;
+            color: rgba(255, 248, 231, 0.88);
+            font-size: 0.98rem;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .highlight-box {
+            background: rgba(255, 215, 0, 0.08);
+            border-left: 4px solid var(--gold);
+            border-radius: 0 12px 12px 0;
+            padding: 16px 20px;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+        .highlight-box p:last-child { margin-bottom: 0; }
+
+        /* Quick Links / Table of Contents */
+        .toc {
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            border-radius: 14px;
+            padding: 20px 24px;
+            margin-bottom: 34px;
+        }
+        .toc-title {
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+        .toc-list {
+            list-style: none;
+            margin-left: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 8px;
+        }
+        .toc-list a {
+            color: rgba(255, 248, 231, 0.75);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s ease;
+        }
+        .toc-list a:hover {
+            color: var(--gold);
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(255, 215, 0, 0.1);
+            color: rgba(255, 248, 231, 0.5);
+            font-size: 0.85rem;
+        }
+        footer a {
+            color: var(--gold);
+            text-decoration: none;
+            opacity: 0.7;
+        }
+        footer a:hover { opacity: 1; }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            header { padding: 14px 16px; }
+            .nav-links { gap: 12px; }
+            .nav-links a { font-size: 0.82rem; }
+            .page-wrapper { margin-top: 24px; padding: 0 16px; }
+            .content-card { padding: 22px 18px; }
+            h2 { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-canvas"></div>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <span class="logo-icon">🧧</span>
+                <span>Bốc Lì Xì</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Trang Chủ</a>
+                <a href="privacy.html" class="active">Quyền Riêng Tư</a>
+                <a href="terms.html">Điều Khoản</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-wrapper">
+        <div class="doc-header">
+            <span class="badge">CHÍNH THỨC & MINH BẠCH</span>
+            <h1>Chính Sách Quyền Riêng Tư</h1>
+            <p class="meta-info">Cập nhật lần cuối: 26 tháng 10 năm 2026 · Phiên bản: 1.1</p>
+        </div>
+
+        <article class="content-card">
+            <div class="toc">
+                <div class="toc-title">Mục lục nội dung:</div>
+                <ul class="toc-list">
+                    <li><a href="#sec-1">1. Giới thiệu & Phạm vi áp dụng</a></li>
+                    <li><a href="#sec-2">2. Dữ liệu chúng tôi thu thập</a></li>
+                    <li><a href="#sec-3">3. Dữ liệu KHÔNG thu thập</a></li>
+                    <li><a href="#sec-4">4. Quảng cáo của bên thứ ba</a></li>
+                    <li><a href="#sec-5">5. Thanh toán In-App Purchase</a></li>
+                    <li><a href="#sec-6">6. Tính năng Tử vi AI & Gieo quẻ</a></li>
+                    <li><a href="#sec-7">7. Quyền riêng tư của Trẻ em</a></li>
+                    <li><a href="#sec-8">8. Quyền kiểm soát của Người dùng</a></li>
+                    <li><a href="#sec-9">9. Liên hệ với chúng tôi</a></li>
+                </ul>
+            </div>
+
+            <section id="sec-1">
+                <h2>1. Giới thiệu & Phạm vi áp dụng</h2>
+                <p>Chào mừng bạn đến với ứng dụng <strong>Bốc Lì Xì & Tử Vi AI</strong> (sau đây gọi tắt là "Ứng dụng"), được phát triển và vận hành bởi <strong>Phamdudev (Phạm Văn Du)</strong>. Chúng tôi cam kết tôn trọng và bảo vệ tuyệt đối quyền riêng tư của mọi người dùng.</p>
+                <p>Chính sách quyền riêng tư này giải thích rõ ràng cách thức Ứng dụng xử lý dữ liệu khi bạn cài đặt, sử dụng các tính năng bốc lì xì, vòng quay may mắn, lắc lì xì, gieo quẻ, xem luận giải Tử vi AI hoặc đăng ký gói thành viên VIP.</p>
+            </section>
+
+            <section id="sec-2">
+                <h2>2. Dữ liệu chúng tôi thu thập & Cách thức sử dụng</h2>
+                <p>Ứng dụng được thiết kế theo triết lý <strong>Tối thiểu hóa dữ liệu (Data Minimization)</strong> và <strong>Ưu tiên lưu trữ cục bộ (Offline-First)</strong>:</p>
+                <ul>
+                    <li><strong>Cài đặt ứng dụng & Lịch sử chơi:</strong> Các tùy chọn của bạn (như số lượng phong bao lì xì, chế độ âm thanh, danh sách mệnh giá tùy chỉnh, lịch sử các lần bốc lì xì hoặc gieo quẻ) được lưu trữ hoàn toàn trên bộ nhớ thiết bị của bạn thông qua công nghệ <em>SharedPreferences</em>. Dữ liệu này không được tải lên máy chủ của chúng tôi.</li>
+                    <li><strong>Thông tin thiết bị kỹ thuật:</strong> Khi ứng dụng giao tiếp với hệ thống Google Play hoặc Apple App Store để kiểm tra gói đăng ký hoặc khi hiển thị quảng cáo, các thông tin thiết bị cơ bản (hệ điều hành, phiên bản ứng dụng, ngôn ngữ hệ thống) có thể được xử lý tạm thời để đảm bảo tính năng hoạt động tương thích.</li>
+                    <li><strong>Dữ liệu gieo quẻ & Tử vi AI:</strong> Khi bạn sử dụng tính năng luận giải, ngày giờ sinh hoặc câu hỏi bạn nhập chỉ được truyền tải qua kết nối mã hóa an toàn (HTTPS/SSL) đến dịch vụ xử lý AI để tạo nội dung phản hồi tức thì và không được dùng để xây dựng hồ sơ cá nhân tiếp thị.</li>
+                </ul>
+            </section>
+
+            <section id="sec-3">
+                <h2>3. Dữ liệu chúng tôi KHÔNG thu thập</h2>
+                <div class="highlight-box">
+                    <p><strong>Cam kết bảo mật:</strong> Ứng dụng hoàn toàn <strong>KHÔNG</strong> thu thập, mua bán hay chia sẻ bất kỳ thông tin nhạy cảm nào sau đây:</p>
+                    <ul>
+                        <li>Không thu thập Họ và tên thật, Số CCCD / Hộ chiếu, Địa chỉ nhà ở.</li>
+                        <li>Không yêu cầu quyền truy cập Danh bạ, Hình ảnh, Tin nhắn SMS hay Micro của bạn.</li>
+                        <li>Không yêu cầu quyền định vị GPS chính xác của người dùng.</li>
+                        <li>Không thu thập thông tin tài khoản ngân hàng thật hay số thẻ tín dụng/ghi nợ.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="sec-4">
+                <h2>4. Quảng cáo và Dịch vụ bên thứ ba</h2>
+                <p>Ứng dụng có thể sử dụng dịch vụ quảng cáo của bên thứ ba (chẳng hạn như <strong>Google AdMob</strong>) để duy trì hoạt động miễn phí cho người dùng:</p>
+                <ul>
+                    <li>Mạng quảng cáo có thể sử dụng mã nhận dạng quảng cáo (Advertising ID / IDFA) do hệ điều hành cung cấp để phân phát các quảng cáo phù hợp theo chính sách của Google và Apple.</li>
+                    <li>Bạn có thể chủ động cài đặt lại hoặc tắt tính năng theo dõi quảng cáo bất kỳ lúc nào trong phần Cài đặt quyền riêng tư trên điện thoại (Settings > Privacy & Security > Tracking / Ads).</li>
+                    <li><strong>Lưu ý:</strong> Khi bạn nâng cấp lên <em>Thành viên VIP</em>, toàn bộ quảng cáo trong ứng dụng sẽ được gỡ bỏ hoàn toàn.</li>
+                </ul>
+            </section>
+
+            <section id="sec-5">
+                <h2>5. Dịch vụ Thanh toán Trong Ứng dụng (In-App Purchases)</h2>
+                <p>Đối với các gói đăng ký VIP (gói tháng <code>xem_menh_monthly</code>, gói năm <code>xem_menh_yearly</code>):</p>
+                <ul>
+                    <li>Mọi giao dịch thanh toán được xử lý trực tiếp và độc quyền bởi <strong>Apple StoreKit (Apple App Store)</strong> hoặc <strong>Google Play Billing (Google Play Store)</strong>.</li>
+                    <li>Nhà phát triển <strong>hoàn toàn không có quyền tiếp cận</strong> và không lưu trữ thông tin thẻ ngân hàng hay mật khẩu thanh toán của bạn.</li>
+                    <li>Ứng dụng chỉ nhận được mã thông báo trạng thái xác nhận giao dịch thành công (hoặc khôi phục thành công) từ Apple/Google để kích hoạt quyền lợi VIP trên máy của bạn.</li>
+                </ul>
+            </section>
+
+            <section id="sec-6">
+                <h2>6. Nội dung Giải trí Văn hóa & Tử vi AI</h2>
+                <p>Mọi tính năng liên quan đến Bốc lì xì, Quay may mắn, Lắc lì xì, Gieo quẻ Quan Âm và Luận giải Tử vi AI được xây dựng nhằm mục đích <strong>văn hóa dân gian, giải trí và mang lại niềm vui ngày Tết</strong>.</p>
+                <p>Chúng tôi không sử dụng các thông tin này cho mục đích bói toán lừa đảo hay tác động tiêu cực đến quyết định tài chính/sức khỏe thực tế của người dùng.</p>
+            </section>
+
+            <section id="sec-7">
+                <h2>7. Quyền riêng tư của Trẻ em (COPPA / GDPR-K)</h2>
+                <p>Ứng dụng Bốc Lì Xì mang tính chất gia đình, lành mạnh và an toàn cho mọi độ tuổi. Chúng tôi không chủ đích thu thập bất kỳ dữ liệu cá nhân nào từ trẻ em dưới 13 tuổi (hoặc độ tuổi tối thiểu theo luật định tại quốc gia của bạn). Nếu phụ huynh phát hiện con em mình cung cấp thông tin cho chúng tôi mà không có sự đồng ý, vui lòng liên hệ để chúng tôi hỗ trợ xóa dữ liệu ngay lập tức.</p>
+            </section>
+
+            <section id="sec-8">
+                <h2>8. Quyền kiểm soát & Xóa dữ liệu của Người dùng</h2>
+                <p>Bạn luôn nắm toàn quyền kiểm soát dữ liệu của mình:</p>
+                <ul>
+                    <li><strong>Xóa toàn bộ lịch sử:</strong> Bạn có thể xóa sạch lịch sử các lần bốc lì xì, kết quả gieo quẻ bất cứ lúc nào bằng cách vào mục <code>Cài đặt ⚙️</code> > <code>Quản lý dữ liệu</code> > <code>Xóa toàn bộ lịch sử</code>.</li>
+                    <li><strong>Xóa ứng dụng:</strong> Khi bạn gỡ cài đặt ứng dụng, toàn bộ dữ liệu lưu trữ cục bộ trên máy sẽ tự động bị xóa bỏ theo cơ chế của hệ điều hành.</li>
+                    <li><strong>Hủy gói đăng ký VIP:</strong> Bạn có thể quản lý và hủy tự động gia hạn gói VIP bất kỳ lúc nào trong phần Cài đặt tài khoản Apple ID / Google Play Store của mình.</li>
+                </ul>
+            </section>
+
+            <section id="sec-9">
+                <h2>9. Thay đổi Chính sách & Thông tin Liên hệ</h2>
+                <p>Chúng tôi có thể cập nhật Chính sách quyền riêng tư này theo thời gian để phản ánh các thay đổi về pháp lý hoặc tính năng mới của ứng dụng. Mọi thay đổi sẽ được công bố công khai trên trang web này kèm ngày cập nhật mới nhất.</p>
+                <p>Nếu bạn có bất kỳ câu hỏi, góp ý hoặc yêu cầu hỗ trợ nào liên quan đến quyền riêng tư, vui lòng liên hệ:</p>
+                <div class="highlight-box">
+                    <p><strong>Người phát triển:</strong> Phạm Văn Du (Phamdudev)</p>
+                    <p><strong>Email hỗ trợ:</strong> <a href="mailto:phamdu180199@gmail.com" style="color: var(--gold); text-decoration: underline;">phamdu180199@gmail.com</a></p>
+                    <p><strong>Trang chủ dự án:</strong> <a href="https://phamduncc.github.io/boc_li_xi/" target="_blank" rel="noopener noreferrer" style="color: var(--gold); text-decoration: underline;">https://phamduncc.github.io/boc_li_xi/</a></p>
+                </div>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <p>Phamdudev · Van Du Pham &copy; 2026 Bốc Lì Xì. Tất cả quyền được bảo lưu.</p>
+        <div class="footer-links">
+            <a href="index.html">Trang Chủ</a>
+            <a href="terms.html">Điều Khoản Sử Dụng</a>
+            <a href="privacy.html">Chính Sách Quyền Riêng Tư</a>
+            <a href="mailto:phamdu180199@gmail.com">Liên Hệ Hỗ Trợ</a>
+        </div>
+    </footer>
+</body>
+</html>
