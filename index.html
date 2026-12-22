@@ -3,469 +3,542 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bốc Lì Xì - Nhận Lộc Đầu Năm</title>
-    <meta name="description" content="Bốc Lì Xì - Ứng dụng bốc lì xì may mắn đầu năm mới. Bốc phong bao, vòng quay may mắn, lắc lì xì và nhiều tính năng thú vị khác!">
-    <meta name="keywords" content="bốc lì xì, lì xì, tết, năm mới, phong bao, may mắn, red envelope, lunar new year">
+    <title>Bốc Lì Xì & Tử Vi AI - Nhận Lộc Đầu Năm Đinh Mùi 2027</title>
+    <meta name="description" content="Bốc Lì Xì - ứng dụng Tết miễn phí: bốc phong bao, vòng quay may mắn, lắc lì xì, tặng lì xì online cho bạn bè, gieo quẻ đầu xuân, Tử vi AI và lịch vạn niên.">
+    <meta name="keywords" content="bốc lì xì, lì xì online, tặng lì xì, tết 2027, đinh mùi, gieo quẻ, xin xăm, tử vi AI, lịch vạn niên, phong bao">
     <meta name="author" content="Van Du Pham">
-    <meta property="og:title" content="Bốc Lì Xì - Nhận Lộc Đầu Năm">
-    <meta property="og:description" content="Ứng dụng bốc lì xì may mắn đầu năm mới. Bốc phong bao, vòng quay may mắn, lắc lì xì!">
+    <meta name="theme-color" content="#8B0000">
+    <link rel="icon" type="image/png" href="images/app-icon.png">
+    <link rel="apple-touch-icon" href="images/app-icon.png">
+    <meta property="og:title" content="Bốc Lì Xì & Tử Vi AI - Nhận Lộc Đầu Năm">
+    <meta property="og:description" content="Bốc phong bao, lắc lì xì, tặng lì xì online, gieo quẻ & Tử vi AI. Tải miễn phí!">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://phamduncc.github.io/landing-page/">
+    <meta property="og:image" content="https://phamduncc.github.io/landing-page/images/01_boc_li_xi.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         *{margin:0;padding:0;box-sizing:border-box}
         :root{
-            --red:#D32F2F;--dark-red:#8B0000;--deeper-red:#5c0000;
-            --gold:#FFD700;--gold-light:#FFE082;--gold-dim:rgba(255,215,0,0.15);
-            --ivory:#FFF8E7;--bg:#0d0000;
+            --red:#D32F2F;--dark-red:#8B0000;--deep:#3a0000;
+            --gold:#FFD54F;--gold-2:#FFB300;--gold-light:#FFF1B8;
+            --ivory:#FFF8E7;--muted:rgba(255,248,231,.68);--bg:#120101;
+            --card:linear-gradient(160deg,rgba(211,47,47,.14),rgba(90,0,0,.32));
+            --line:rgba(255,213,79,.16);
+            --radius:22px;
         }
-        html{scroll-behavior:smooth}
-        body{font-family:'Noto Sans',system-ui,sans-serif;background:var(--bg);color:var(--ivory);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+        html{scroll-behavior:smooth;scroll-padding-top:80px}
+        body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--bg);color:var(--ivory);overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.6}
+        img{max-width:100%;display:block}
+        a{color:inherit}
 
         /* ───── BACKGROUND ───── */
-        .bg-canvas{position:fixed;inset:0;z-index:-2;
+        .bg{position:fixed;inset:0;z-index:-2;
             background:
-                radial-gradient(ellipse 80% 60% at 20% 10%,rgba(211,47,47,.25),transparent),
-                radial-gradient(ellipse 70% 50% at 80% 90%,rgba(139,0,0,.3),transparent),
-                radial-gradient(circle at 50% 50%,#1a0000,var(--bg));
-        }
-        /* animated aurora ribbons */
-        .bg-canvas::after{content:'';position:absolute;inset:0;
-            background:
-                conic-gradient(from 160deg at 50% 45%,transparent 0%,rgba(255,215,0,.04) 15%,transparent 30%,rgba(211,47,47,.06) 50%,transparent 65%);
-            animation:auroraRotate 25s linear infinite;
-        }
-        @keyframes auroraRotate{to{transform:rotate(360deg)}}
+                radial-gradient(60% 50% at 15% 0%,rgba(211,47,47,.35),transparent 70%),
+                radial-gradient(50% 45% at 100% 30%,rgba(255,179,0,.10),transparent 70%),
+                radial-gradient(70% 60% at 50% 110%,rgba(139,0,0,.45),transparent 70%),
+                var(--bg)}
+        .bg::after{content:'';position:absolute;inset:0;opacity:.07;
+            background-image:radial-gradient(circle at 1px 1px,var(--gold) 1px,transparent 0);background-size:28px 28px}
+        .particles{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+        .particle{position:absolute;top:0;animation:fall linear forwards;opacity:0}
+        @keyframes fall{0%{transform:translateY(-10vh) rotate(0);opacity:0}10%{opacity:.55}90%{opacity:.4}100%{transform:translateY(110vh) rotate(320deg);opacity:0}}
 
-        /* ───── PARTICLES ───── */
-        .particles{position:fixed;inset:0;z-index:-1;pointer-events:none}
-        .particle{position:absolute;animation:floatUp linear infinite;opacity:0}
-        @keyframes floatUp{
-            0%{transform:translateY(105vh) rotate(0deg) scale(.8);opacity:0}
-            8%{opacity:.5}
-            85%{opacity:.45}
-            100%{transform:translateY(-8vh) rotate(360deg) scale(1.1);opacity:0}
-        }
-
-        /* ───── LANTERNS ───── */
-        .lantern{position:fixed;top:-5px;font-size:38px;z-index:0;opacity:.35;pointer-events:none;animation:sway 4s ease-in-out infinite}
-        .lantern-l{left:20px}.lantern-r{right:20px;animation-delay:2s}
-        @keyframes sway{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(6deg) translateY(4px)}}
+        /* ───── NAV ───── */
+        .nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+        .nav.scrolled{background:rgba(25,2,2,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+        .nav-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 22px;gap:16px}
+        .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:1.1rem;color:var(--gold)}
+        .brand img{width:38px;height:38px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+        .nav-links{display:flex;align-items:center;gap:26px}
+        .nav-links a{text-decoration:none;font-size:.92rem;font-weight:500;color:var(--muted);transition:color .2s}
+        .nav-links a:hover{color:var(--gold)}
+        .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;border-radius:999px;transition:transform .2s,box-shadow .2s;cursor:pointer;border:0;font-family:inherit}
+        .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#5a0000;padding:11px 22px;font-size:.92rem;box-shadow:0 8px 24px rgba(255,179,0,.25)}
+        .btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(255,179,0,.38)}
 
         /* ───── HERO ───── */
-        .hero{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 24px 40px;position:relative}
-        .hero::before{content:'';position:absolute;width:min(700px,120vw);aspect-ratio:1;border-radius:50%;
-            background:radial-gradient(circle,rgba(255,215,0,.07) 0%,rgba(211,47,47,.04) 40%,transparent 70%);
-            pointer-events:none;top:50%;left:50%;transform:translate(-50%,-50%);
-        }
+        .hero{max-width:1180px;margin:0 auto;padding:110px 22px 50px;min-height:min(100vh,940px);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px}
+        .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+            background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#5a0000;margin-bottom:22px}
+        .hero h1{font-size:clamp(2.4rem,4.6vw,3.7rem);font-weight:900;line-height:1.08;letter-spacing:-.01em;margin-bottom:20px}
+        .hero h1 .gold{background:linear-gradient(120deg,var(--gold-light),var(--gold) 40%,var(--gold-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+        .hero .lead{font-size:clamp(1.02rem,1.6vw,1.18rem);color:var(--muted);max-width:540px;margin-bottom:30px}
+        .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+        .chip{padding:7px 14px;border-radius:999px;font-size:.85rem;font-weight:600;background:rgba(255,213,79,.08);border:1px solid var(--line);color:var(--gold-light)}
 
-        .app-icon-wrap{position:relative;margin-bottom:24px}
-        .app-icon{font-size:110px;display:block;animation:heroFloat 3s ease-in-out infinite;filter:drop-shadow(0 15px 40px rgba(255,215,0,.25))}
-        @keyframes heroFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-18px) scale(1.06)}}
-        .icon-ring{position:absolute;inset:-30px;border-radius:50%;border:2px solid rgba(255,215,0,.12);animation:ringPulse 3s ease-in-out infinite}
-        .icon-ring:nth-child(2){inset:-55px;border-color:rgba(255,215,0,.06);animation-delay:.8s}
-        @keyframes ringPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.08);opacity:.5}}
+        .store-buttons{display:flex;gap:14px;flex-wrap:wrap}
+        .store-btn{display:inline-flex;align-items:center;gap:12px;height:58px;min-width:196px;padding:0 22px 0 16px;border-radius:14px;text-decoration:none;
+            background:#000;border:1.5px solid rgba(255,255,255,.22);transition:transform .25s,box-shadow .25s,border-color .25s}
+        .store-btn:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.5);border-color:rgba(255,255,255,.45)}
+        .store-btn small{display:block;font-size:.66rem;color:rgba(255,255,255,.72);line-height:1.1}
+        .store-btn strong{display:block;font-size:1.08rem;color:#fff;line-height:1.2}
 
-        .hero h1{font-size:clamp(2.8rem,7vw,4rem);font-weight:900;letter-spacing:4px;
-            background:linear-gradient(135deg,var(--gold) 0%,#fff8dc 30%,var(--gold) 60%,#ffe4a0 100%);
-            background-size:200% 200%;animation:shimmer 4s ease-in-out infinite;
-            -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-            margin-bottom:10px;
-        }
-        @keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+        .countdown{margin-top:34px;display:inline-flex;flex-direction:column;gap:10px;padding:16px 20px;border-radius:18px;background:rgba(0,0,0,.28);border:1px solid var(--line)}
+        .countdown-title{font-size:.85rem;font-weight:600;color:var(--gold-light)}
+        .countdown-boxes{display:flex;gap:10px}
+        .cd{min-width:62px;text-align:center;padding:8px 6px;border-radius:12px;background:linear-gradient(160deg,rgba(211,47,47,.35),rgba(90,0,0,.5));border:1px solid rgba(255,213,79,.25)}
+        .cd b{display:block;font-size:1.5rem;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.2}
+        .cd span{font-size:.7rem;color:var(--muted)}
 
-        .hero .tagline{font-size:1.25rem;color:var(--ivory);opacity:.85;margin-bottom:6px;font-weight:500}
-        .hero .version-badge{display:inline-block;padding:4px 16px;border-radius:20px;font-size:.78rem;font-weight:600;
-            background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.2);color:var(--gold);margin-bottom:44px}
+        .hero-visual{position:relative;display:flex;justify-content:center;align-items:center}
+        .hero-glow{position:absolute;width:115%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,179,0,.22),rgba(211,47,47,.12) 40%,transparent 68%);z-index:-1}
+        .phone{height:min(620px,72vh);width:auto;border-radius:28px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,213,79,.25);animation:float 6s ease-in-out infinite}
+        .phone-back{position:absolute;height:min(500px,58vh);width:auto;border-radius:24px;overflow:hidden;opacity:.55;filter:saturate(.9);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+        .phone-back.l{transform:translateX(-58%) rotate(-10deg) scale(.86)}
+        .phone-back.r{transform:translateX(58%) rotate(10deg) scale(.86)}
+        .float-emoji{position:absolute;font-size:2.6rem;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45));animation:float 5s ease-in-out infinite}
+        .float-emoji.e1{top:6%;left:6%;animation-delay:-1s}
+        .float-emoji.e2{bottom:10%;right:2%;animation-delay:-2.5s}
+        .float-emoji.e3{top:14%;right:8%;font-size:2rem;animation-delay:-3.5s}
+        @keyframes float{0%,100%{translate:0 0}50%{translate:0 -14px}}
 
-        /* ───── STORE BUTTONS (official badge style) ───── */
-        .store-buttons{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-bottom:50px}
-        .store-btn{display:inline-flex;align-items:center;gap:14px;padding:0;
-            border-radius:13px;text-decoration:none;transition:all .35s cubic-bezier(.25,.8,.25,1);
-            overflow:hidden;border:1.5px solid rgba(255,255,255,.2);
-            height:60px;padding:0 24px 0 18px;
-        }
-        .store-btn:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 16px 40px rgba(0,0,0,.45)}
-        .store-btn:active{transform:translateY(-1px) scale(.99)}
+        /* ───── HIGHLIGHTS STRIP ───── */
+        .strip{max-width:1180px;margin:0 auto 20px;padding:0 22px}
+        .strip-inner{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--radius);background:rgba(0,0,0,.22);overflow:hidden}
+        .strip-item{padding:24px 18px;text-align:center;border-right:1px solid var(--line)}
+        .strip-item:last-child{border-right:0}
+        .strip-item b{display:block;font-size:clamp(1.5rem,3vw,2rem);font-weight:900;color:var(--gold)}
+        .strip-item span{font-size:.88rem;color:var(--muted)}
 
-        .store-btn-apple{background:linear-gradient(145deg,#000 0%,#1a1a1a 100%)}
-        .store-btn-apple:hover{border-color:rgba(255,255,255,.35)}
-        .store-btn-google{background:linear-gradient(145deg,#000 0%,#1a1a1a 100%)}
-        .store-btn-google:hover{border-color:rgba(255,255,255,.35)}
+        /* ───── SECTION ───── */
+        .section{max-width:1180px;margin:0 auto;padding:100px 22px}
+        .section-head{text-align:center;max-width:640px;margin:0 auto 60px}
+        .kicker{font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-2);margin-bottom:10px}
+        .section-head h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:900;line-height:1.15;margin-bottom:14px}
+        .section-head p{color:var(--muted);font-size:1.04rem}
 
-        .store-btn svg{flex-shrink:0}
-        .store-btn-label{text-align:left;line-height:1.2}
-        .store-btn-label small{display:block;font-size:.62rem;color:rgba(255,255,255,.7);font-weight:400;letter-spacing:.3px}
-        .store-btn-label strong{display:block;font-size:1.05rem;color:#fff;font-weight:700;letter-spacing:.2px}
+        /* ───── FEATURE ROWS ───── */
+        .feature-row{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:60px;margin-bottom:90px}
+        .feature-row:last-child{margin-bottom:0}
+        .feature-row.flip .feature-media{order:2}
+        .feature-media{position:relative;display:flex;justify-content:center}
+        .feature-media::before{content:'';position:absolute;inset:8% 10%;border-radius:40px;background:radial-gradient(circle at 50% 40%,rgba(255,179,0,.18),transparent 70%);z-index:-1}
+        .feature-media img{width:min(280px,74vw);border-radius:26px;box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,213,79,.2);transition:transform .5s}
+        .feature-row:hover .feature-media img{transform:translateY(-6px) rotate(-1deg)}
+        .feature-tag{display:inline-block;font-size:.78rem;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(255,213,79,.1);border:1px solid var(--line);color:var(--gold);margin-bottom:14px}
+        .feature-text h3{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;line-height:1.2;margin-bottom:14px}
+        .feature-text>p{color:var(--muted);margin-bottom:20px;font-size:1.02rem}
+        .checks{list-style:none;display:grid;gap:12px}
+        .checks li{display:flex;gap:12px;align-items:flex-start;color:var(--ivory);font-size:.97rem}
+        .checks li::before{content:'✓';flex-shrink:0;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:900;
+            background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#5a0000;margin-top:1px}
+        .badge-new{display:inline-block;margin-left:8px;font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:6px;background:var(--red);color:#fff;vertical-align:middle;letter-spacing:.04em}
 
-        .scroll-arrow{position:absolute;bottom:28px;animation:arrowBob 2.5s ease-in-out infinite;opacity:.45}
-        .scroll-arrow svg{width:28px;height:28px}
-        @keyframes arrowBob{0%,100%{transform:translateY(0);opacity:.45}50%{transform:translateY(10px);opacity:.7}}
+        /* ───── MINI FEATURE GRID ───── */
+        .mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+        .mini{padding:28px 24px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);transition:transform .3s,border-color .3s}
+        .mini:hover{transform:translateY(-5px);border-color:rgba(255,213,79,.4)}
+        .mini .ico{font-size:2rem;margin-bottom:12px}
+        .mini h4{font-size:1.08rem;font-weight:700;color:var(--gold);margin-bottom:6px}
+        .mini p{color:var(--muted);font-size:.92rem}
 
-        /* ───── STATS STRIP ───── */
-        .stats{display:flex;justify-content:center;gap:clamp(24px,5vw,60px);padding:50px 20px;
-            background:linear-gradient(180deg,transparent,rgba(139,0,0,.08),transparent);position:relative}
-        .stats::before,.stats::after{content:'';position:absolute;left:10%;right:10%;height:1px;
-            background:linear-gradient(90deg,transparent,rgba(255,215,0,.15),transparent)}
-        .stats::before{top:0}.stats::after{bottom:0}
-        .stat-item{text-align:center}
-        .stat-num{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;
-            background:linear-gradient(135deg,var(--gold),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-        .stat-label{font-size:.85rem;color:var(--ivory);opacity:.55;margin-top:4px;font-weight:500}
-
-        /* ───── SECTIONS ───── */
-        .section{padding:90px 20px;max-width:1120px;margin:0 auto}
-        .section-header{text-align:center;margin-bottom:64px}
-        .section-header h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:900;
-            background:linear-gradient(135deg,var(--gold),var(--gold-light),var(--gold));
-            -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:14px}
-        .section-header p{color:var(--ivory);opacity:.6;font-size:1.05rem;max-width:500px;margin:0 auto}
-        .section-divider{width:60px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--gold),transparent);margin:16px auto 0}
-
-        /* ───── PLAY MODES ───── */
-        .modes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-        .mode-card{text-align:center;padding:44px 28px 36px;position:relative;
-            background:linear-gradient(160deg,rgba(211,47,47,.08),rgba(139,0,0,.14));
-            border:1px solid rgba(255,215,0,.1);border-radius:24px;
-            transition:all .45s cubic-bezier(.25,.8,.25,1);overflow:hidden}
-        .mode-card::before{content:'';position:absolute;inset:0;border-radius:24px;
-            background:radial-gradient(circle at 50% 0%,rgba(255,215,0,.06),transparent 60%);opacity:0;transition:opacity .4s}
-        .mode-card:hover{transform:translateY(-8px);border-color:rgba(255,215,0,.35);
-            box-shadow:0 24px 50px rgba(0,0,0,.35),0 0 80px rgba(255,215,0,.04)}
-        .mode-card:hover::before{opacity:1}
-
-        .mode-icon{font-size:3.8rem;display:block;margin-bottom:18px;transition:transform .4s ease;
-            filter:drop-shadow(0 6px 20px rgba(255,215,0,.15))}
-        .mode-card:hover .mode-icon{transform:scale(1.15) rotate(-5deg)}
-
-        .mode-card h3{color:var(--gold);font-size:1.15rem;font-weight:700;margin-bottom:10px}
-        .mode-card p{color:var(--ivory);opacity:.65;font-size:.9rem;line-height:1.55}
-
-        /* ───── FEATURE CARDS ───── */
-        .features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
-        .feature-card{position:relative;padding:36px 30px;border-radius:22px;overflow:hidden;
-            background:linear-gradient(155deg,rgba(211,47,47,.07),rgba(139,0,0,.13));
-            border:1px solid rgba(255,215,0,.08);transition:all .4s cubic-bezier(.25,.8,.25,1)}
-        .feature-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;
-            background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transition:transform .5s ease;transform-origin:left}
-        .feature-card:hover{transform:translateY(-6px);border-color:rgba(255,215,0,.28);
-            box-shadow:0 20px 45px rgba(0,0,0,.3)}
-        .feature-card:hover::after{transform:scaleX(1)}
-
-        .feature-icon-wrap{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;
-            background:linear-gradient(135deg,rgba(255,215,0,.12),rgba(211,47,47,.1));margin-bottom:18px;font-size:1.7rem;
-            border:1px solid rgba(255,215,0,.1);transition:all .3s ease}
-        .feature-card:hover .feature-icon-wrap{background:linear-gradient(135deg,rgba(255,215,0,.2),rgba(211,47,47,.15));
-            border-color:rgba(255,215,0,.25);transform:scale(1.08)}
-
-        .feature-card h3{color:var(--gold);font-size:1.15rem;font-weight:700;margin-bottom:8px}
-        .feature-card p{color:var(--ivory);opacity:.65;line-height:1.6;font-size:.92rem}
+        /* ───── GALLERY ───── */
+        .gallery-wrap{position:relative}
+        .gallery{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 22px 26px;scrollbar-width:thin;scrollbar-color:rgba(255,213,79,.4) transparent}
+        .gallery::-webkit-scrollbar{height:6px}
+        .gallery::-webkit-scrollbar-thumb{background:rgba(255,213,79,.35);border-radius:6px}
+        .gallery img{flex:0 0 auto;width:230px;border-radius:20px;scroll-snap-align:center;box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 1px rgba(255,213,79,.18);transition:transform .3s}
+        .gallery img:hover{transform:translateY(-6px)}
+        .gallery-nav{display:flex;justify-content:center;gap:12px;margin-top:8px}
+        .gallery-nav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--gold);font-size:1.2rem;cursor:pointer;transition:background .2s}
+        .gallery-nav button:hover{background:rgba(255,213,79,.15)}
 
         /* ───── STEPS ───── */
-        .steps-container{max-width:680px;margin:0 auto;position:relative}
-        .steps-line{position:absolute;left:31px;top:60px;bottom:60px;width:2px;
-            background:linear-gradient(180deg,var(--gold),rgba(255,215,0,.1));border-radius:2px}
-        .step{display:flex;align-items:flex-start;gap:28px;padding:32px;position:relative;
-            background:linear-gradient(145deg,rgba(211,47,47,.06),rgba(139,0,0,.1));
-            border:1px solid rgba(255,215,0,.08);border-radius:18px;margin-bottom:20px;
-            transition:all .35s ease}
-        .step:last-child{margin-bottom:0}
-        .step:hover{border-color:rgba(255,215,0,.25);transform:translateX(6px);
-            box-shadow:0 12px 30px rgba(0,0,0,.2)}
-        .step-num{flex-shrink:0;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-            font-size:1.25rem;font-weight:900;color:var(--dark-red);z-index:1;
-            background:linear-gradient(135deg,var(--gold),var(--gold-light));
-            box-shadow:0 6px 20px rgba(255,215,0,.25)}
-        .step-body h3{color:var(--gold);font-size:1.05rem;font-weight:700;margin-bottom:5px}
-        .step-body p{color:var(--ivory);opacity:.6;line-height:1.5;font-size:.92rem}
+        .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+        .step{position:relative;padding:34px 26px 28px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line)}
+        .step::before{counter-increment:s;content:counter(s);position:absolute;top:-20px;left:26px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+            font-weight:900;font-size:1.15rem;color:#5a0000;background:linear-gradient(135deg,var(--gold),var(--gold-2));box-shadow:0 8px 20px rgba(255,179,0,.3)}
+        .step h4{font-size:1.1rem;font-weight:700;margin:6px 0 6px;color:var(--gold)}
+        .step p{color:var(--muted);font-size:.94rem}
+
+        /* ───── FAQ ───── */
+        .faq{max-width:780px;margin:0 auto;display:grid;gap:14px}
+        .faq details{border-radius:18px;background:rgba(0,0,0,.25);border:1px solid var(--line);transition:border-color .3s}
+        .faq details[open]{border-color:rgba(255,213,79,.4)}
+        .faq summary{cursor:pointer;list-style:none;padding:20px 24px;font-weight:600;font-size:1.02rem;display:flex;justify-content:space-between;gap:16px;align-items:center}
+        .faq summary::-webkit-details-marker{display:none}
+        .faq summary::after{content:'+';font-size:1.5rem;color:var(--gold);transition:transform .3s;line-height:1}
+        .faq details[open] summary::after{transform:rotate(45deg)}
+        .faq details p{padding:0 24px 20px;color:var(--muted);font-size:.96rem}
+        .faq a{color:var(--gold)}
 
         /* ───── CTA ───── */
-        .cta{text-align:center;padding:110px 24px 80px;position:relative}
-        .cta::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
-            width:min(900px,120vw);height:100%;
-            background:radial-gradient(ellipse at center top,rgba(211,47,47,.12),transparent 65%);pointer-events:none}
-        .cta h2{font-size:clamp(2rem,5vw,2.8rem);font-weight:900;margin-bottom:14px;
-            background:linear-gradient(135deg,var(--gold),var(--gold-light));
-            -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-        .cta>p{color:var(--ivory);opacity:.6;font-size:1.1rem;margin-bottom:44px}
+        .cta{max-width:1180px;margin:0 auto 90px;padding:0 22px}
+        .cta-card{position:relative;overflow:hidden;border-radius:32px;padding:64px 40px;text-align:center;
+            background:radial-gradient(80% 120% at 50% 0%,rgba(255,179,0,.25),transparent 60%),linear-gradient(160deg,#b71c1c,#5a0000);border:1px solid rgba(255,213,79,.35);box-shadow:0 40px 80px rgba(0,0,0,.45)}
+        .cta-card img.icon{width:96px;height:96px;border-radius:24px;margin:0 auto 22px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+        .cta-card h2{font-size:clamp(1.9rem,4.5vw,3rem);font-weight:900;margin-bottom:12px}
+        .cta-card p{color:rgba(255,248,231,.85);font-size:1.08rem;margin-bottom:32px}
+        .cta-card .store-buttons{justify-content:center}
 
         /* ───── FOOTER ───── */
-        footer{text-align:center;padding:48px 20px;border-top:1px solid rgba(255,215,0,.07)}
-        footer .footer-inner{max-width:600px;margin:0 auto}
-        footer .dev-name{color:var(--gold);font-weight:600;font-size:.9rem;opacity:.7;margin-bottom:6px}
-        footer .copy{color:var(--ivory);opacity:.35;font-size:.8rem;margin-bottom:10px}
-        footer a{color:var(--gold);text-decoration:none;opacity:.45;font-size:.82rem;transition:opacity .3s}
-        footer a:hover{opacity:1}
-        footer .footer-links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+        footer{border-top:1px solid var(--line);padding:40px 22px;text-align:center}
+        .footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-bottom:14px}
+        .footer-links a{text-decoration:none;color:var(--gold);opacity:.75;font-size:.9rem}
+        .footer-links a:hover{opacity:1}
+        footer p{color:rgba(255,248,231,.45);font-size:.84rem}
+
+        /* ───── REVEAL ───── */
+        .reveal{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+        .reveal.visible{opacity:1;transform:none}
 
         /* ───── RESPONSIVE ───── */
-        @media(max-width:768px){
-            .store-buttons{flex-direction:column;align-items:center}
-            .store-btn{width:min(280px,85vw)}
-            .modes-grid{grid-template-columns:1fr}
-            .features-grid{grid-template-columns:1fr}
-            .step{flex-direction:column;align-items:center;text-align:center}
-            .steps-line{display:none}
-            .stats{flex-wrap:wrap;gap:20px 40px}
+        @media(max-width:960px){
+            .hero{grid-template-columns:1fr;text-align:center;padding-top:110px;gap:50px}
+            .hero .lead{margin-left:auto;margin-right:auto}
+            .chips,.store-buttons{justify-content:center}
+            .countdown{align-items:center}
+            .feature-row,.feature-row.flip{grid-template-columns:1fr;gap:36px;text-align:center;margin-bottom:80px}
+            .feature-row.flip .feature-media{order:0}
+            .checks{justify-items:center}
+            .checks li{text-align:left}
+            .mini-grid{grid-template-columns:1fr 1fr}
+            .steps{grid-template-columns:1fr;gap:34px}
+            .nav-links a:not(.btn){display:none}
         }
-
-        /* ───── ANIMATIONS ───── */
-        .reveal{opacity:0;transform:translateY(40px);transition:opacity .7s cubic-bezier(.25,.8,.25,1),transform .7s cubic-bezier(.25,.8,.25,1)}
-        .reveal.visible{opacity:1;transform:translateY(0)}
-        .reveal-delay-1{transition-delay:.1s}
-        .reveal-delay-2{transition-delay:.2s}
-        .reveal-delay-3{transition-delay:.3s}
-
-        /* glass highlight on cards */
-        .glass-shine{position:absolute;top:-50%;left:-50%;width:200%;height:200%;
-            background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,.03) 50%,transparent 60%);
-            transition:transform .6s ease;pointer-events:none}
-        .feature-card:hover .glass-shine,.mode-card:hover .glass-shine{transform:translateX(60%) translateY(60%)}
+        @media(max-width:600px){
+            .strip-inner{grid-template-columns:1fr 1fr}
+            .strip-item:nth-child(2){border-right:0}
+            .strip-item:nth-child(-n+2){border-bottom:1px solid var(--line)}
+            .mini-grid{grid-template-columns:1fr}
+            .phone-back{display:none}
+            .phone{width:min(270px,72vw);height:auto}
+            .cd{min-width:54px}
+            .cta-card{padding:48px 22px}
+            .section{padding:80px 20px}
+        }
+        @media(prefers-reduced-motion:reduce){
+            *,*::before,*::after{animation:none!important;transition:none!important}
+            .reveal{opacity:1;transform:none}
+            .particles{display:none}
+        }
     </style>
 </head>
 <body>
-    <div class="bg-canvas"></div>
-    <div class="lantern lantern-l">🏮</div>
-    <div class="lantern lantern-r">🏮</div>
-    <div class="particles" id="particles"></div>
+    <div class="bg"></div>
+    <div class="particles" id="particles" aria-hidden="true"></div>
+
+    <!-- ════════ NAV ════════ -->
+    <header class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="#" class="brand"><img src="images/app-icon.png" alt="" width="38" height="38">Bốc Lì Xì</a>
+            <nav class="nav-links">
+                <a href="#features">Tính năng</a>
+                <a href="#gallery">Hình ảnh</a>
+                <a href="#faq">Hỏi đáp</a>
+                <a href="support.html">Hỗ trợ</a>
+                <a href="#download" class="btn btn-gold">Tải miễn phí</a>
+            </nav>
+        </div>
+    </header>
 
     <!-- ════════ HERO ════════ -->
     <section class="hero">
-        <div class="app-icon-wrap">
-            <div class="icon-ring"></div>
-            <div class="icon-ring"></div>
-            <span class="app-icon">🧧</span>
+        <div class="hero-text">
+            <span class="eyebrow">🧧 Xuân Đinh Mùi 2027</span>
+            <h1>Bốc lì xì,<br><span class="gold">nhận lộc đầu năm</span></h1>
+            <p class="lead">Ứng dụng Tết dành cho cả gia đình: bốc phong bao, lắc lì xì, gửi lì xì online cho bạn bè, gieo quẻ đầu xuân và xem Tử vi AI, tất cả trong một ứng dụng miễn phí.</p>
+            <div class="chips">
+                <span class="chip">🧧 Bốc phong bao</span>
+                <span class="chip">🎁 Tặng lì xì online</span>
+                <span class="chip">🎋 Gieo quẻ</span>
+                <span class="chip">🔮 Tử vi AI</span>
+            </div>
+            <div class="store-buttons">
+                <a href="https://play.google.com/store/apps/details?id=com.app_tet.boc_li_xi" target="_blank" rel="noopener noreferrer" class="store-btn">
+                    <svg width="26" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92z" fill="#4285F4"/><path d="M17.727 8.273L13.792 12l3.935 3.727 4.534-2.617c.82-.474.82-1.746 0-2.22l-4.534-2.617z" fill="#EA4335"/><path d="M3.609 22.186L13.792 12l3.935 3.727-11.16 6.44a1.09 1.09 0 0 1-.554.148 1.01 1.01 0 0 1-.404-.129z" fill="#34A853"/><path d="M3.609 1.814A1.01 1.01 0 0 1 4.013 1.685c.193 0 .386.05.554.148l11.16 6.44L13.792 12 3.609 1.814z" fill="#FBBC04"/></svg>
+                    <span><small>TẢI NGAY TRÊN</small><strong>Google Play</strong></span>
+                </a>
+                <a href="https://apps.apple.com/us/app/b%C3%B3c-l%C3%AC-x%C3%AC/id6758306529" target="_blank" rel="noopener noreferrer" class="store-btn">
+                    <svg width="26" height="28" viewBox="0 0 496 512" fill="#fff" aria-hidden="true"><path d="M314.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-27.1-47.3-42.1-85-45.1-35.4-2.9-74 20.7-88.4 20.7-15.2 0-49-19.6-74.4-19.6C63.1 141.2 4 184.8 4 273.4c0 26.2 4.8 53.3 14.4 81.2 12.8 36.9 59 127.2 107.2 125.7 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-92.3zm-56.3-164.2c27.3-32.4 24.8-62.1 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 53.1-11.2 69.5-34.3z"/></svg>
+                    <span><small>TẢI VỀ TRÊN</small><strong>App Store</strong></span>
+                </a>
+            </div>
+            <div class="countdown" id="countdown">
+                <div class="countdown-title" id="cd-title">⏳ Đếm ngược đến Giao thừa Tết Đinh Mùi</div>
+                <div class="countdown-boxes">
+                    <div class="cd"><b id="cd-d">--</b><span>Ngày</span></div>
+                    <div class="cd"><b id="cd-h">--</b><span>Giờ</span></div>
+                    <div class="cd"><b id="cd-m">--</b><span>Phút</span></div>
+                    <div class="cd"><b id="cd-s">--</b><span>Giây</span></div>
+                </div>
+            </div>
         </div>
-        <h1>BỐC LÌ XÌ</h1>
-        <p class="tagline">✨ Nhận Lộc Đầu Năm ✨</p>
-        <span class="version-badge">v1.0.3 · Miễn phí</span>
-
-        <div class="store-buttons">
-            <!-- App Store -->
-            <a href="https://apps.apple.com/us/app/b%C3%B3c-l%C3%AC-x%C3%AC/id6758306529" target="_blank" rel="noopener noreferrer" class="store-btn store-btn-apple">
-                <svg width="30" height="30" viewBox="0 0 496 512" fill="#fff">
-                    <path d="M314.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-27.1-47.3-42.1-85-45.1-35.4-2.9-74 20.7-88.4 20.7-15.2 0-49-19.6-74.4-19.6C63.1 141.2 4 184.8 4 273.4c0 26.2 4.8 53.3 14.4 81.2 12.8 36.9 59 127.2 107.2 125.7 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-92.3zm-56.3-164.2c27.3-32.4 24.8-62.1 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 53.1-11.2 69.5-34.3z"/>
-                </svg>
-                <span class="store-btn-label">
-                    <small>Tải về trên</small>
-                    <strong>App Store</strong>
-                </span>
-            </a>
-            <!-- Google Play -->
-            <a href="https://play.google.com/store/apps/details?id=com.app_tet.boc_li_xi" target="_blank" rel="noopener noreferrer" class="store-btn store-btn-google">
-                <svg width="28" height="30" viewBox="0 0 24 24" fill="none">
-                    <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92z" fill="#4285F4"/>
-                    <path d="M17.727 8.273L13.792 12l3.935 3.727 4.534-2.617c.82-.474.82-1.746 0-2.22l-4.534-2.617z" fill="#EA4335"/>
-                    <path d="M3.609 22.186L13.792 12l3.935 3.727-11.16 6.44a1.09 1.09 0 0 1-.554.148 1.01 1.01 0 0 1-.404-.129z" fill="#34A853"/>
-                    <path d="M3.609 1.814A1.01 1.01 0 0 1 4.013 1.685c.193 0 .386.05.554.148l11.16 6.44L13.792 12 3.609 1.814z" fill="#FBBC04"/>
-                </svg>
-                <span class="store-btn-label">
-                    <small>Tải về trên</small>
-                    <strong>Google Play</strong>
-                </span>
-            </a>
+        <div class="hero-visual">
+            <div class="hero-glow"></div>
+            <img class="phone-back l" src="images/04_tang_li_xi_ban_be.jpg" alt="" loading="lazy" width="620" height="1342">
+            <img class="phone-back r" src="images/06_lac_que_dau_nam.jpg" alt="" loading="lazy" width="620" height="1342">
+            <img class="phone" src="images/01_boc_li_xi.jpg" alt="Màn hình bốc phong bao lì xì trong ứng dụng" width="620" height="1342" fetchpriority="high">
+            <span class="float-emoji e1" aria-hidden="true">🧧</span>
+            <span class="float-emoji e2" aria-hidden="true">💰</span>
+            <span class="float-emoji e3" aria-hidden="true">🏮</span>
         </div>
-
-        <a href="#modes" class="scroll-arrow" aria-label="Scroll down">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(255,215,0,.6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"/>
-            </svg>
-        </a>
     </section>
 
-    <!-- ════════ STATS ════════ -->
-    <div class="stats reveal">
-        <div class="stat-item">
-            <div class="stat-num">100+</div>
-            <div class="stat-label">Lượt tải</div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-num">3</div>
-            <div class="stat-label">Cách chơi</div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-num">100+</div>
-            <div class="stat-label">Lời chúc Tết</div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-num">5</div>
-            <div class="stat-label">Chế độ game</div>
+    <!-- ════════ HIGHLIGHTS ════════ -->
+    <div class="strip reveal">
+        <div class="strip-inner">
+            <div class="strip-item"><b>3</b><span>Cách bốc lì xì</span></div>
+            <div class="strip-item"><b>100+</b><span>Lời chúc Tết</span></div>
+            <div class="strip-item"><b>4</b><span>Chủ đề gieo quẻ</span></div>
+            <div class="strip-item"><b>0đ</b><span>Tải và chơi miễn phí</span></div>
         </div>
     </div>
 
-    <!-- ════════ PLAY MODES ════════ -->
-    <section class="section" id="modes">
-        <div class="section-header reveal">
-            <h2>3 Cách Chơi Thú Vị</h2>
-            <p>Chọn cách bốc lì xì yêu thích của bạn</p>
-            <div class="section-divider"></div>
-        </div>
-        <div class="modes-grid">
-            <div class="mode-card reveal reveal-delay-1">
-                <div class="glass-shine"></div>
-                <span class="mode-icon">🧧</span>
-                <h3>Bốc Phong Bao</h3>
-                <p>Chọn 1 trong nhiều phong bao đỏ may mắn để nhận lì xì đầu năm</p>
-            </div>
-            <div class="mode-card reveal reveal-delay-2">
-                <div class="glass-shine"></div>
-                <span class="mode-icon">🎡</span>
-                <h3>Vòng Quay May Mắn</h3>
-                <p>Quay vòng quay để thử vận may, nhận thưởng từ 10K đến 500K!</p>
-            </div>
-            <div class="mode-card reveal reveal-delay-3">
-                <div class="glass-shine"></div>
-                <span class="mode-icon">📳</span>
-                <h3>Lắc Lì Xì</h3>
-                <p>Lắc điện thoại thật mạnh để mở phong bao và nhận lộc đầu năm</p>
-            </div>
-        </div>
-    </section>
-
     <!-- ════════ FEATURES ════════ -->
-    <section class="section">
-        <div class="section-header reveal">
-            <h2>Tính Năng Nổi Bật</h2>
-            <p>Trải nghiệm Tết trọn vẹn ngay trên điện thoại</p>
-            <div class="section-divider"></div>
+    <section class="section" id="features">
+        <div class="section-head reveal">
+            <div class="kicker">Tính năng nổi bật</div>
+            <h2>Trọn vẹn không khí Tết trong một ứng dụng</h2>
+            <p>Từ bốc lì xì vui nhộn đến xin quẻ đầu năm, mỗi tính năng đều được thiết kế đậm chất Tết Việt.</p>
         </div>
-        <div class="features-grid">
-            <div class="feature-card reveal reveal-delay-1">
-                <div class="glass-shine"></div>
-                <div class="feature-icon-wrap">⏰</div>
-                <h3>Đếm Ngược Giao Thừa</h3>
-                <p>Đếm ngược thời gian đến thời khắc Giao Thừa với hiệu ứng pháo hoa rực rỡ</p>
+
+        <div class="feature-row reveal">
+            <div class="feature-media"><img src="images/03_lac_li_xi.jpg" alt="Lắc lì xì" loading="lazy" width="620" height="1342"></div>
+            <div class="feature-text">
+                <span class="feature-tag">🧧 Chơi cùng gia đình</span>
+                <h3>3 cách bốc lì xì vui nhộn</h3>
+                <p>Không cần chuẩn bị phong bao giấy. Mở app lên là cả nhà cùng hồi hộp chờ lộc.</p>
+                <ul class="checks">
+                    <li>Bốc phong bao: chọn 1 trong nhiều bao đỏ may mắn</li>
+                    <li>Vòng quay may mắn: quay là trúng, hiệu ứng rộn ràng</li>
+                    <li>Lắc lì xì: lắc điện thoại thật mạnh để mở bao</li>
+                    <li>Tự đặt mệnh giá, số phong bao và lời chúc theo ý thích</li>
+                </ul>
             </div>
-            <div class="feature-card reveal reveal-delay-2">
-                <div class="glass-shine"></div>
-                <div class="feature-icon-wrap">📜</div>
-                <h3>100+ Lời Chúc Tết</h3>
-                <p>Bộ sưu tập lời chúc Tết hay và ý nghĩa, dễ dàng chia sẻ đến người thân yêu</p>
+        </div>
+
+        <div class="feature-row flip reveal">
+            <div class="feature-media"><img src="images/04_tang_li_xi_ban_be.jpg" alt="Tặng lì xì online cho bạn bè" loading="lazy" width="620" height="1342"></div>
+            <div class="feature-text">
+                <span class="feature-tag">🎁 Kết nối bạn bè</span>
+                <h3>Tặng lì xì online <span class="badge-new">MỚI</span></h3>
+                <p>Ở xa vẫn lì xì được: tạo một gói lì xì, gửi mã cho bạn bè và người thân vào bốc.</p>
+                <ul class="checks">
+                    <li>Tự cấu hình các tờ tiền và lời chúc cho từng gói</li>
+                    <li>Chia sẻ mã 6 ký tự qua Zalo, Messenger…</li>
+                    <li>Nhận thông báo ngay khi có người mở phong bao</li>
+                    <li>Người nhận có thể gửi mã VietQR để bạn chuyển khoản nhanh</li>
+                </ul>
             </div>
-            <div class="feature-card reveal reveal-delay-3">
-                <div class="glass-shine"></div>
-                <div class="feature-icon-wrap">🔮</div>
-                <h3>Xem Mệnh Tuổi</h3>
-                <p>Tra cứu con giáp, mệnh ngũ hành và vận mệnh năm mới theo tuổi của bạn</p>
+        </div>
+
+        <div class="feature-row reveal">
+            <div class="feature-media"><img src="images/06_lac_que_dau_nam.jpg" alt="Gieo quẻ cầu may đầu xuân" loading="lazy" width="620" height="1342"></div>
+            <div class="feature-text">
+                <span class="feature-tag">🎋 Xin xăm đầu xuân</span>
+                <h3>Gieo quẻ cầu may</h3>
+                <p>Thành tâm chọn điều muốn hỏi, lắc ống xăm và nhận lời luận giải dễ hiểu.</p>
+                <ul class="checks">
+                    <li>4 chủ đề: Công danh, Tài lộc, Tình duyên, Sức khỏe</li>
+                    <li>Lắc điện thoại hoặc chạm để gieo quẻ như thật</li>
+                    <li>Luận giải chi tiết, lưu lại lịch sử các quẻ đã xin</li>
+                </ul>
             </div>
-            <div class="feature-card reveal reveal-delay-1">
-                <div class="glass-shine"></div>
-                <div class="feature-icon-wrap">🎨</div>
-                <h3>Giao Diện Đẹp Mắt</h3>
-                <p>Thiết kế phong cách Tết truyền thống với đèn lồng, hoa mai và pháo giấy</p>
+        </div>
+
+        <div class="feature-row flip reveal">
+            <div class="feature-media"><img src="images/08_tu_vi_ai.jpg" alt="Tử vi và Bát tự AI" loading="lazy" width="620" height="1342"></div>
+            <div class="feature-text">
+                <span class="feature-tag">🔮 Trí tuệ nhân tạo</span>
+                <h3>Tử vi &amp; Bát tự AI</h3>
+                <p>Nhập ngày giờ sinh để AI lập lá số và luận giải vận hạn năm mới cho riêng bạn.</p>
+                <ul class="checks">
+                    <li>Tử vi đẩu số: lập lá số theo ngày, giờ sinh</li>
+                    <li>Bát tự: tứ trụ, nhật chủ, cân bằng ngũ hành</li>
+                    <li>Tử vi 12 con giáp cập nhật hằng ngày</li>
+                </ul>
             </div>
-            <div class="feature-card reveal reveal-delay-2">
-                <div class="glass-shine"></div>
-                <div class="feature-icon-wrap">⚙️</div>
-                <h3>Tuỳ Chỉnh Linh Hoạt</h3>
-                <p>Tự thiết lập mệnh giá lì xì, số lượng phong bao và lời chúc theo ý thích</p>
-            </div>
-            <div class="feature-card reveal reveal-delay-3">
-                <div class="glass-shine"></div>
-                <div class="feature-icon-wrap">📊</div>
-                <h3>Lịch Sử Bốc Thăm</h3>
-                <p>Lưu lại lịch sử tất cả lần bốc lì xì, xem lại kết quả và lời chúc đã nhận</p>
+        </div>
+
+        <div class="feature-row reveal">
+            <div class="feature-media"><img src="images/09_lich_van_nien.jpg" alt="Lịch vạn niên và đếm ngược Tết" loading="lazy" width="620" height="1342"></div>
+            <div class="feature-text">
+                <span class="feature-tag">📅 Âm dương lịch</span>
+                <h3>Lịch vạn niên &amp; đếm ngược Tết</h3>
+                <p>Xem ngày âm, Can Chi và đếm từng giây đến khoảnh khắc Giao thừa.</p>
+                <ul class="checks">
+                    <li>Lịch âm dương đầy đủ, tra cứu Can Chi ngày, tháng, năm</li>
+                    <li>Đồng hồ đếm ngược Tết Nguyên Đán</li>
+                    <li>Hơn 100 lời chúc Tết hay, chia sẻ chỉ với một chạm</li>
+                </ul>
             </div>
         </div>
     </section>
 
-    <!-- ════════ HOW TO USE ════════ -->
-    <section class="section">
-        <div class="section-header reveal">
-            <h2>Cách Sử Dụng</h2>
-            <p>Bốc lì xì chỉ trong 3 bước đơn giản</p>
-            <div class="section-divider"></div>
+    <!-- ════════ MORE ════════ -->
+    <section class="section" style="padding-top:20px">
+        <div class="section-head reveal">
+            <div class="kicker">Và còn nhiều hơn thế</div>
+            <h2>Những điều nhỏ làm nên trải nghiệm lớn</h2>
         </div>
-        <div class="steps-container">
-            <div class="steps-line"></div>
-            <div class="step reveal reveal-delay-1">
-                <div class="step-num">1</div>
-                <div class="step-body">
-                    <h3>Tải ứng dụng miễn phí</h3>
-                    <p>Tải Bốc Lì Xì từ App Store hoặc Google Play về điện thoại của bạn</p>
-                </div>
+        <div class="mini-grid">
+            <div class="mini reveal"><div class="ico">🎨</div><h4>Bộ sưu tập phong bao</h4><p>Nhiều mẫu phong bao đẹp mắt để bạn đổi giao diện theo sở thích.</p></div>
+            <div class="mini reveal"><div class="ico">🌏</div><h4>Nhiều quốc gia</h4><p>Hỗ trợ mệnh giá, ký hiệu tiền tệ theo từng quốc gia đón Tết.</p></div>
+            <div class="mini reveal"><div class="ico">📜</div><h4>Lịch sử bốc lì xì</h4><p>Xem lại toàn bộ kết quả và lời chúc đã nhận bất cứ lúc nào.</p></div>
+            <div class="mini reveal"><div class="ico">🎵</div><h4>Âm thanh ngày Tết</h4><p>Nhạc nền rộn ràng, hiệu ứng pháo giấy, bật tắt dễ dàng.</p></div>
+            <div class="mini reveal"><div class="ico">👑</div><h4>Gói VIP không quảng cáo</h4><p>Nâng cấp để gỡ quảng cáo và xem luận giải Tử vi AI mà không cần xem quảng cáo.</p></div>
+            <div class="mini reveal"><div class="ico">🔒</div><h4>Tôn trọng quyền riêng tư</h4><p>Không cần đăng ký tài khoản. Xem chi tiết trong <a href="privacy.html" style="color:var(--gold)">chính sách</a>.</p></div>
+        </div>
+    </section>
+
+    <!-- ════════ GALLERY ════════ -->
+    <section class="section" id="gallery" style="padding-left:0;padding-right:0">
+        <div class="section-head reveal" style="padding:0 22px">
+            <div class="kicker">Hình ảnh ứng dụng</div>
+            <h2>Rực rỡ sắc đỏ, lấp lánh ánh vàng</h2>
+            <p>Vuốt để xem thêm</p>
+        </div>
+        <div class="gallery-wrap reveal">
+            <div class="gallery" id="gallery-track">
+                <img src="images/01_boc_li_xi.jpg" alt="Bốc lì xì đầu năm" loading="lazy" width="620" height="1342">
+                <img src="images/02_ket_qua_loc.jpg" alt="Kết quả nhận lộc" loading="lazy" width="620" height="1342">
+                <img src="images/03_lac_li_xi.jpg" alt="Lắc lì xì" loading="lazy" width="620" height="1342">
+                <img src="images/04_tang_li_xi_ban_be.jpg" alt="Tặng lì xì online" loading="lazy" width="620" height="1342">
+                <img src="images/05_bo_suu_tap_phong_bao.jpg" alt="Bộ sưu tập phong bao" loading="lazy" width="620" height="1342">
+                <img src="images/06_lac_que_dau_nam.jpg" alt="Gieo quẻ cầu may" loading="lazy" width="620" height="1342">
+                <img src="images/07_luan_giai_que.jpg" alt="Luận giải quẻ" loading="lazy" width="620" height="1342">
+                <img src="images/08_tu_vi_ai.jpg" alt="Tử vi AI" loading="lazy" width="620" height="1342">
+                <img src="images/09_lich_van_nien.jpg" alt="Lịch vạn niên" loading="lazy" width="620" height="1342">
             </div>
-            <div class="step reveal reveal-delay-2">
-                <div class="step-num">2</div>
-                <div class="step-body">
-                    <h3>Chọn cách chơi yêu thích</h3>
-                    <p>Bốc phong bao, quay vòng may mắn hoặc lắc điện thoại — tùy bạn!</p>
-                </div>
+            <div class="gallery-nav">
+                <button type="button" id="g-prev" aria-label="Ảnh trước">‹</button>
+                <button type="button" id="g-next" aria-label="Ảnh sau">›</button>
             </div>
-            <div class="step reveal reveal-delay-3">
-                <div class="step-num">3</div>
-                <div class="step-body">
-                    <h3>Nhận lộc & chia sẻ niềm vui</h3>
-                    <p>Mở phong bao nhận lì xì kèm lời chúc Tết, chia sẻ đến mọi người!</p>
-                </div>
-            </div>
+        </div>
+    </section>
+
+    <!-- ════════ STEPS ════════ -->
+    <section class="section">
+        <div class="section-head reveal">
+            <div class="kicker">Bắt đầu ngay</div>
+            <h2>Nhận lộc chỉ với 3 bước</h2>
+        </div>
+        <div class="steps">
+            <div class="step reveal"><h4>Tải ứng dụng miễn phí</h4><p>Tìm “Bốc Lì Xì” trên Google Play hoặc App Store và cài đặt chỉ trong vài giây.</p></div>
+            <div class="step reveal"><h4>Chọn cách chơi</h4><p>Bốc phong bao, quay vòng may mắn, lắc lì xì hoặc tạo gói lì xì gửi bạn bè.</p></div>
+            <div class="step reveal"><h4>Nhận lộc &amp; chia sẻ</h4><p>Mở phong bao nhận lì xì kèm lời chúc, chia sẻ niềm vui đến mọi người.</p></div>
+        </div>
+    </section>
+
+    <!-- ════════ FAQ ════════ -->
+    <section class="section" id="faq">
+        <div class="section-head reveal">
+            <div class="kicker">Hỏi đáp</div>
+            <h2>Câu hỏi thường gặp</h2>
+        </div>
+        <div class="faq reveal">
+            <details>
+                <summary>Ứng dụng có miễn phí không?</summary>
+                <p>Có. Toàn bộ tính năng bốc lì xì, tặng lì xì online, gieo quẻ và lịch vạn niên đều miễn phí. Tử vi AI có lượt dùng thử miễn phí; hết lượt thử, bạn có thể xem một quảng cáo để tiếp tục hoặc đăng ký gói VIP (tùy chọn) để gỡ quảng cáo.</p>
+            </details>
+            <details>
+                <summary>Lì xì trong ứng dụng có phải tiền thật không?</summary>
+                <p>Không. Lì xì trong app mang tính giải trí. Với tính năng tặng lì xì online, người nhận có thể gửi mã VietQR để người tặng tự chuyển khoản bằng ứng dụng ngân hàng của mình. Ứng dụng không giữ tiền và không bao giờ hỏi mật khẩu hay mã OTP.</p>
+            </details>
+            <details>
+                <summary>Làm sao để gửi lì xì cho bạn bè ở xa?</summary>
+                <p>Vào mục “Tặng Lì Xì”, bấm “Tạo Gói Lì Xì Mới”, chọn các tờ tiền và lời chúc rồi chia sẻ mã cho bạn bè. Bạn bè nhập mã vào ứng dụng để bốc, và bạn sẽ nhận thông báo ngay khi có người mở phong bao.</p>
+            </details>
+            <details>
+                <summary>Tôi có cần tạo tài khoản không?</summary>
+                <p>Không cần. Bạn mở ứng dụng là dùng được ngay. Chi tiết về dữ liệu xem tại <a href="privacy.html">Chính sách quyền riêng tư</a>.</p>
+            </details>
+            <details>
+                <summary>Tôi cần hỗ trợ hoặc muốn góp ý?</summary>
+                <p>Vui lòng vào trang <a href="support.html">Liên hệ hỗ trợ</a> để gửi email cho chúng tôi. Mọi góp ý đều được trân trọng!</p>
+            </details>
         </div>
     </section>
 
     <!-- ════════ CTA ════════ -->
-    <section class="cta reveal">
-        <h2>🧧 Bốc Lì Xì Ngay Thôi! 🧧</h2>
-        <p>Tải ứng dụng miễn phí — nhận lộc đầu năm ngay hôm nay</p>
-        <div class="store-buttons">
-            <a href="https://apps.apple.com/us/app/b%C3%B3c-l%C3%AC-x%C3%AC/id6758306529" target="_blank" rel="noopener noreferrer" class="store-btn store-btn-apple">
-                <svg width="30" height="30" viewBox="0 0 496 512" fill="#fff">
-                    <path d="M314.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-27.1-47.3-42.1-85-45.1-35.4-2.9-74 20.7-88.4 20.7-15.2 0-49-19.6-74.4-19.6C63.1 141.2 4 184.8 4 273.4c0 26.2 4.8 53.3 14.4 81.2 12.8 36.9 59 127.2 107.2 125.7 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-92.3zm-56.3-164.2c27.3-32.4 24.8-62.1 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 53.1-11.2 69.5-34.3z"/>
-                </svg>
-                <span class="store-btn-label">
-                    <small>Tải về trên</small>
-                    <strong>App Store</strong>
-                </span>
-            </a>
-            <a href="https://play.google.com/store/apps/details?id=com.app_tet.boc_li_xi" target="_blank" rel="noopener noreferrer" class="store-btn store-btn-google">
-                <svg width="28" height="30" viewBox="0 0 24 24" fill="none">
-                    <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92z" fill="#4285F4"/>
-                    <path d="M17.727 8.273L13.792 12l3.935 3.727 4.534-2.617c.82-.474.82-1.746 0-2.22l-4.534-2.617z" fill="#EA4335"/>
-                    <path d="M3.609 22.186L13.792 12l3.935 3.727-11.16 6.44a1.09 1.09 0 0 1-.554.148 1.01 1.01 0 0 1-.404-.129z" fill="#34A853"/>
-                    <path d="M3.609 1.814A1.01 1.01 0 0 1 4.013 1.685c.193 0 .386.05.554.148l11.16 6.44L13.792 12 3.609 1.814z" fill="#FBBC04"/>
-                </svg>
-                <span class="store-btn-label">
-                    <small>Tải về trên</small>
-                    <strong>Google Play</strong>
-                </span>
-            </a>
+    <section class="cta reveal" id="download">
+        <div class="cta-card">
+            <img class="icon" src="images/app-icon.png" alt="Biểu tượng ứng dụng Bốc Lì Xì" width="96" height="96" loading="lazy">
+            <h2>Sẵn sàng đón lộc Xuân 2027?</h2>
+            <p>Tải Bốc Lì Xì miễn phí và mang không khí Tết đến cả gia đình ngay hôm nay.</p>
+            <div class="store-buttons">
+                <a href="https://play.google.com/store/apps/details?id=com.app_tet.boc_li_xi" target="_blank" rel="noopener noreferrer" class="store-btn">
+                    <svg width="26" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92z" fill="#4285F4"/><path d="M17.727 8.273L13.792 12l3.935 3.727 4.534-2.617c.82-.474.82-1.746 0-2.22l-4.534-2.617z" fill="#EA4335"/><path d="M3.609 22.186L13.792 12l3.935 3.727-11.16 6.44a1.09 1.09 0 0 1-.554.148 1.01 1.01 0 0 1-.404-.129z" fill="#34A853"/><path d="M3.609 1.814A1.01 1.01 0 0 1 4.013 1.685c.193 0 .386.05.554.148l11.16 6.44L13.792 12 3.609 1.814z" fill="#FBBC04"/></svg>
+                    <span><small>TẢI NGAY TRÊN</small><strong>Google Play</strong></span>
+                </a>
+                <a href="https://apps.apple.com/us/app/b%C3%B3c-l%C3%AC-x%C3%AC/id6758306529" target="_blank" rel="noopener noreferrer" class="store-btn">
+                    <svg width="26" height="28" viewBox="0 0 496 512" fill="#fff" aria-hidden="true"><path d="M314.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-27.1-47.3-42.1-85-45.1-35.4-2.9-74 20.7-88.4 20.7-15.2 0-49-19.6-74.4-19.6C63.1 141.2 4 184.8 4 273.4c0 26.2 4.8 53.3 14.4 81.2 12.8 36.9 59 127.2 107.2 125.7 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-92.3zm-56.3-164.2c27.3-32.4 24.8-62.1 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 53.1-11.2 69.5-34.3z"/></svg>
+                    <span><small>TẢI VỀ TRÊN</small><strong>App Store</strong></span>
+                </a>
+            </div>
         </div>
     </section>
 
     <!-- ════════ FOOTER ════════ -->
     <footer>
-        <div class="footer-inner">
-            <p class="dev-name">Phamdudev · Van Du Pham</p>
-            <p class="copy">&copy; 2026 Bốc Lì Xì. Tất cả quyền được bảo lưu.</p>
-            <div class="footer-links">
-                <a href="support.html">📧 Liên hệ hỗ trợ</a>
-            </div>
+        <div class="footer-links">
+            <a href="privacy.html">Chính sách quyền riêng tư</a>
+            <a href="terms.html">Điều khoản sử dụng</a>
+            <a href="support.html">Liên hệ hỗ trợ</a>
         </div>
+        <p>Phamdudev · Van Du Pham &copy; 2026 Bốc Lì Xì. Tất cả quyền được bảo lưu.</p>
     </footer>
 
     <script>
-        /* ─── Floating Particles ─── */
-        const pc=document.getElementById('particles');
-        const emojis=['🧧','💰','🏮','✨','🎊','🧨','💮','🌸','🎋','🪙'];
-        function spawn(){
-            const p=document.createElement('div');p.className='particle';
-            p.textContent=emojis[Math.random()*emojis.length|0];
-            p.style.left=Math.random()*100+'%';
-            p.style.fontSize=(12+Math.random()*20)+'px';
-            const dur=10+Math.random()*14;
-            p.style.animationDuration=dur+'s';
-            p.style.animationDelay=Math.random()*4+'s';
-            pc.appendChild(p);
-            setTimeout(()=>p.remove(),(dur+5)*1000);
-        }
-        for(let i=0;i<12;i++) setTimeout(spawn,i*600);
-        setInterval(spawn,2200);
+        /* ─── Nav background on scroll ─── */
+        const nav = document.getElementById('nav');
+        const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 20);
+        onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
 
-        /* ─── Scroll Reveal ─── */
-        const io=new IntersectionObserver((entries)=>{
-            entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}});
-        },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
-        document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+        /* ─── Countdown to Giao thừa Tết Đinh Mùi (06/02/2027 00:00 GMT+7) ─── */
+        const target = new Date('2027-02-06T00:00:00+07:00').getTime();
+        const pad = n => String(n).padStart(2, '0');
+        const el = id => document.getElementById(id);
+        function tick() {
+            const diff = target - Date.now();
+            if (diff <= 0) {
+                el('cd-title').textContent = '🎉 Chúc Mừng Năm Mới Đinh Mùi 2027!';
+                ['cd-d','cd-h','cd-m','cd-s'].forEach(id => el(id).textContent = '00');
+                return;
+            }
+            el('cd-d').textContent = Math.floor(diff / 864e5);
+            el('cd-h').textContent = pad(Math.floor(diff / 36e5) % 24);
+            el('cd-m').textContent = pad(Math.floor(diff / 6e4) % 60);
+            el('cd-s').textContent = pad(Math.floor(diff / 1e3) % 60);
+            setTimeout(tick, 1000);
+        }
+        tick();
+
+        /* ─── Falling particles (light) ─── */
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const pc = document.getElementById('particles');
+            const emojis = ['🧧','🌸','✨','💰','🏮','🌼'];
+            const spawn = () => {
+                if (document.hidden) return;
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.textContent = emojis[Math.random() * emojis.length | 0];
+                p.style.left = Math.random() * 100 + '%';
+                p.style.fontSize = (12 + Math.random() * 16) + 'px';
+                const dur = 12 + Math.random() * 10;
+                p.style.animationDuration = dur + 's';
+                pc.appendChild(p);
+                setTimeout(() => p.remove(), dur * 1000);
+            };
+            for (let i = 0; i < 6; i++) setTimeout(spawn, i * 700);
+            setInterval(spawn, 2600);
+        }
+
+        /* ─── Gallery arrows ─── */
+        const track = document.getElementById('gallery-track');
+        const step = () => (track.querySelector('img')?.offsetWidth || 230) + 20;
+        document.getElementById('g-prev').onclick = () => track.scrollBy({ left: -step() * 2, behavior: 'smooth' });
+        document.getElementById('g-next').onclick = () => track.scrollBy({ left: step() * 2, behavior: 'smooth' });
+
+        /* ─── Scroll reveal ─── */
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+        }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
     </script>
 </body>
 </html>
