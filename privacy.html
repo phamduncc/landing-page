@@ -276,7 +276,7 @@
         <div class="doc-header">
             <span class="badge">CHÍNH THỨC & MINH BẠCH</span>
             <h1>Chính Sách Quyền Riêng Tư</h1>
-            <p class="meta-info">Cập nhật lần cuối: 26 tháng 10 năm 2026 · Phiên bản: 1.1</p>
+            <p class="meta-info">Cập nhật lần cuối: 22 tháng 12 năm 2026 · Phiên bản: 1.2</p>
         </div>
 
         <article class="content-card">
@@ -303,10 +303,18 @@
 
             <section id="sec-2">
                 <h2>2. Dữ liệu chúng tôi thu thập & Cách thức sử dụng</h2>
-                <p>Ứng dụng được thiết kế theo triết lý <strong>Tối thiểu hóa dữ liệu (Data Minimization)</strong> và <strong>Ưu tiên lưu trữ cục bộ (Offline-First)</strong>:</p>
+                <p>Ứng dụng được thiết kế theo triết lý <strong>Tối thiểu hóa dữ liệu (Data Minimization)</strong> và <strong>Ưu tiên lưu trữ cục bộ (Offline-First)</strong>. Phần lớn dữ liệu chỉ nằm trên máy của bạn; một số tính năng trực tuyến cần gửi lên máy chủ những dữ liệu được liệt kê dưới đây:</p>
                 <ul>
                     <li><strong>Cài đặt ứng dụng & Lịch sử chơi:</strong> Các tùy chọn của bạn (như số lượng phong bao lì xì, chế độ âm thanh, danh sách mệnh giá tùy chỉnh, lịch sử các lần bốc lì xì hoặc gieo quẻ) được lưu trữ hoàn toàn trên bộ nhớ thiết bị của bạn thông qua công nghệ <em>SharedPreferences</em>. Dữ liệu này không được tải lên máy chủ của chúng tôi.</li>
-                    <li><strong>Thông tin thiết bị kỹ thuật:</strong> Khi ứng dụng giao tiếp với hệ thống Google Play hoặc Apple App Store để kiểm tra gói đăng ký hoặc khi hiển thị quảng cáo, các thông tin thiết bị cơ bản (hệ điều hành, phiên bản ứng dụng, ngôn ngữ hệ thống) có thể được xử lý tạm thời để đảm bảo tính năng hoạt động tương thích.</li>
+                    <li><strong>Mã định danh thiết bị (Device ID):</strong> Ứng dụng đọc mã định danh do hệ điều hành cấp (Android ID trên Android; mã định danh nhà phát triển / UUID lưu trong Keychain trên iOS), sau đó <strong>băm một chiều bằng SHA-256 kèm chuỗi bí mật</strong> ngay trên máy. Chỉ mã băm này (không thể suy ngược ra mã gốc) được lưu trên máy chủ Google Firebase Cloud Firestore để:
+                        <ul>
+                            <li>Giới hạn số lượt dùng thử miễn phí tính năng Tử vi AI, tránh lạm dụng khi gỡ và cài lại ứng dụng (chống gian lận);</li>
+                            <li>Nhận diện người tạo và người nhận trong tính năng Gửi lì xì nhóm (mỗi thiết bị chỉ bốc một lần; chỉ người tạo mới được xóa gói).</li>
+                        </ul>
+                        Ứng dụng không dùng mã này để quảng cáo và không bán hay chia sẻ nó với bên thứ ba.</li>
+                    <li><strong>Dữ liệu tính năng Gửi lì xì nhóm:</strong> Khi bạn tạo hoặc bốc một gói lì xì trực tuyến, các thông tin bạn tự nhập gồm <em>tên hiển thị (biệt danh), lời nhắn/lời chúc</em>, số tiền trong các phong bao và thời điểm bốc sẽ được lưu trên Firebase Cloud Firestore để những người tham gia cùng gói xem được kết quả. Nếu bạn <strong>tự nguyện</strong> nhập <em>ngân hàng và số tài khoản</em> để người gửi chuyển khoản qua mã VietQR, các thông tin này cũng được lưu cùng lượt bốc của bạn và chỉ hiển thị cho người tạo gói. Ứng dụng không bao giờ yêu cầu mật khẩu, mã OTP hay số thẻ, và không thực hiện giao dịch chuyển tiền.</li>
+                    <li><strong>Mã thông báo đẩy (FCM token):</strong> Khi bạn tạo gói lì xì, ứng dụng lưu mã nhận thông báo Firebase Cloud Messaging của thiết bị để báo cho bạn biết khi có người bốc lì xì.</li>
+                    <li><strong>Thông tin thiết bị kỹ thuật:</strong> Khi ứng dụng giao tiếp với Google Play / Apple App Store để kiểm tra gói đăng ký, với Firebase (App Check, Firestore, Messaging) hoặc khi hiển thị quảng cáo, các thông tin cơ bản (hệ điều hành, phiên bản ứng dụng, ngôn ngữ hệ thống, mã cài đặt Firebase) có thể được xử lý để bảo đảm tính năng hoạt động và chống truy cập trái phép.</li>
                     <li><strong>Dữ liệu gieo quẻ & Tử vi AI:</strong> Khi bạn sử dụng tính năng luận giải, ngày giờ sinh hoặc câu hỏi bạn nhập chỉ được truyền tải qua kết nối mã hóa an toàn (HTTPS/SSL) đến dịch vụ xử lý AI để tạo nội dung phản hồi tức thì và không được dùng để xây dựng hồ sơ cá nhân tiếp thị.</li>
                 </ul>
             </section>
@@ -316,10 +324,11 @@
                 <div class="highlight-box">
                     <p><strong>Cam kết bảo mật:</strong> Ứng dụng hoàn toàn <strong>KHÔNG</strong> thu thập, mua bán hay chia sẻ bất kỳ thông tin nhạy cảm nào sau đây:</p>
                     <ul>
-                        <li>Không thu thập Họ và tên thật, Số CCCD / Hộ chiếu, Địa chỉ nhà ở.</li>
+                        <li>Không yêu cầu Họ và tên thật, Số CCCD / Hộ chiếu, Địa chỉ nhà ở (tên hiển thị trong tính năng Gửi lì xì nhóm do bạn tự đặt và có thể là biệt danh).</li>
                         <li>Không yêu cầu quyền truy cập Danh bạ, Hình ảnh, Tin nhắn SMS hay Micro của bạn.</li>
                         <li>Không yêu cầu quyền định vị GPS chính xác của người dùng.</li>
-                        <li>Không thu thập thông tin tài khoản ngân hàng thật hay số thẻ tín dụng/ghi nợ.</li>
+                        <li>Không thu thập số thẻ tín dụng/ghi nợ, mật khẩu ngân hàng hay mã OTP. Số tài khoản ngân hàng chỉ được lưu khi bạn tự nguyện nhập để nhận lì xì qua VietQR (xem Mục 2).</li>
+                        <li>Không thu thập số IMEI, số sê-ri phần cứng hay địa chỉ MAC.</li>
                     </ul>
                 </div>
             </section>
@@ -332,6 +341,7 @@
                     <li>Bạn có thể chủ động cài đặt lại hoặc tắt tính năng theo dõi quảng cáo bất kỳ lúc nào trong phần Cài đặt quyền riêng tư trên điện thoại (Settings > Privacy & Security > Tracking / Ads).</li>
                     <li><strong>Lưu ý:</strong> Khi bạn nâng cấp lên <em>Thành viên VIP</em>, toàn bộ quảng cáo trong ứng dụng sẽ được gỡ bỏ hoàn toàn.</li>
                 </ul>
+                <p>Ứng dụng sử dụng các dịch vụ của <strong>Google Firebase</strong> (Cloud Firestore, App Check, Cloud Messaging) để lưu dữ liệu tính năng trực tuyến, chống truy cập trái phép và gửi thông báo. Mọi dữ liệu được truyền qua kết nối mã hóa HTTPS/TLS. Các dịch vụ này có thể tự thu thập mã định danh như mã cài đặt Firebase hoặc mã quảng cáo theo chính sách riêng của Google: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Chính sách quyền riêng tư của Google</a>, <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Quyền riêng tư của Firebase</a>, <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">Dữ liệu trong AdMob</a>.</p>
             </section>
 
             <section id="sec-5">
@@ -360,7 +370,9 @@
                 <p>Bạn luôn nắm toàn quyền kiểm soát dữ liệu của mình:</p>
                 <ul>
                     <li><strong>Xóa toàn bộ lịch sử:</strong> Bạn có thể xóa sạch lịch sử các lần bốc lì xì, kết quả gieo quẻ bất cứ lúc nào bằng cách vào mục <code>Cài đặt ⚙️</code> > <code>Quản lý dữ liệu</code> > <code>Xóa toàn bộ lịch sử</code>.</li>
-                    <li><strong>Xóa ứng dụng:</strong> Khi bạn gỡ cài đặt ứng dụng, toàn bộ dữ liệu lưu trữ cục bộ trên máy sẽ tự động bị xóa bỏ theo cơ chế của hệ điều hành.</li>
+                    <li><strong>Xóa ứng dụng:</strong> Khi bạn gỡ cài đặt ứng dụng, toàn bộ dữ liệu lưu trữ cục bộ trên máy sẽ tự động bị xóa bỏ theo cơ chế của hệ điều hành. Dữ liệu trên máy chủ (mã định danh thiết bị đã băm, dữ liệu gói lì xì) không tự xóa khi gỡ ứng dụng.</li>
+                    <li><strong>Xóa gói lì xì trực tuyến:</strong> Người tạo gói có thể xóa gói lì xì cùng toàn bộ lượt bốc (bao gồm tên hiển thị và thông tin tài khoản ngân hàng đi kèm) ngay trong ứng dụng.</li>
+                    <li><strong>Yêu cầu xóa dữ liệu trên máy chủ:</strong> Để xóa dữ liệu lượt dùng thử Tử vi AI hoặc dữ liệu gói lì xì liên quan đến bạn, hãy gửi email tới địa chỉ hỗ trợ ở Mục 9 với tiêu đề "Yêu cầu xóa dữ liệu – Bốc Lì Xì". Chúng tôi sẽ xử lý trong vòng 30 ngày.</li>
                     <li><strong>Hủy gói đăng ký VIP:</strong> Bạn có thể quản lý và hủy tự động gia hạn gói VIP bất kỳ lúc nào trong phần Cài đặt tài khoản Apple ID / Google Play Store của mình.</li>
                 </ul>
             </section>
